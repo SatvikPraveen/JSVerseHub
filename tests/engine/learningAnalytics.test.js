@@ -112,3 +112,48 @@ describe('LearningAnalytics', () => {
     expect(analytics.summary().actorId).not.toBe(before);
   });
 });
+
+describe('LearningAnalytics environment fallbacks', () => {
+  const withoutGlobal = (name, run) => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { value: undefined, configurable: true, writable: true });
+    try {
+      return run();
+    } finally {
+      if (original) Object.defineProperty(globalThis, name, original);
+      else delete globalThis[name];
+    }
+  };
+
+  test('generates version 4 UUIDs when crypto.randomUUID is unavailable', () => {
+    withoutGlobal('crypto', () => {
+      const analytics = new LearningAnalytics({ storage: memStorage() });
+      const v4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+      expect(analytics.sessionId).toMatch(v4);
+      expect(analytics.summary().actorId).toMatch(v4);
+      expect(analytics.summary().actorId).not.toBe(analytics.sessionId);
+    });
+  });
+
+  test('keeps events in memory when localStorage is unavailable', () => {
+    withoutGlobal('localStorage', () => {
+      const analytics = new LearningAnalytics();
+      expect(analytics.storage.getItem('jsversehub-analytics')).toBeNull();
+      analytics.record(VERBS.VIEWED, { type: OBJECT_TYPES.CONCEPT, id: 'a' });
+      const stored = JSON.parse(analytics.storage.getItem('jsversehub-analytics'));
+      expect(stored.events).toHaveLength(1);
+      analytics.storage.removeItem('jsversehub-analytics');
+      expect(analytics.storage.getItem('jsversehub-analytics')).toBeNull();
+    });
+  });
+
+  test('stops notifying a listener after it unsubscribes', () => {
+    const analytics = new LearningAnalytics({ storage: memStorage() });
+    const seen = [];
+    const unsubscribe = analytics.subscribe(s => seen.push(s.verb));
+    analytics.record(VERBS.VIEWED, { type: OBJECT_TYPES.CONCEPT, id: 'a' });
+    unsubscribe();
+    analytics.record(VERBS.VIEWED, { type: OBJECT_TYPES.CONCEPT, id: 'b' });
+    expect(seen).toEqual(['viewed']);
+  });
+});
