@@ -137,3 +137,7 @@ adding a concept and the evidence requirements for changing learner-model parame
 ## License
 
 MIT. Copyright (c) 2025-2026 Satvik Praveen.
+
+---
+
+If this was useful, a star helps others find it.
