@@ -73,8 +73,8 @@
     "not ie <= 11"
   ],
   "devDependencies": {
-    "@babel/core": "^7.29.16",
-    "@babel/preset-env": "^7.29.14",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
     "autoprefixer": "^10.7.1",
     "babel-loader": "^9.1.0",
     "concurrently": "^8.2.0",
@@ -89,18 +89,18 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jsdoc": "^4.0.2",
-    "lighthouse": "^13.7.0",
+    "lighthouse": "^13.9.1",
     "live-server": "^1.2.2",
     "mini-css-extract-plugin": "^2.7.6",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "postcss-cli": "^10.1.0",
     "postcss-loader": "^7.3.4",
     "prettier": "^2.8.8",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.6",
     "style-loader": "^3.3.3",
     "stylelint": "^16.26.1",
     "stylelint-config-standard": "^39.0.1",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.5",
     "webpack-bundle-analyzer": "^4.9.0",
     "webpack-cli": "^5.1.4",
     "husky": "^9.1.7",
@@ -109,7 +109,7 @@
     "eslint-config-prettier": "^9.1.0"
   },
   "dependencies": {
-    "core-js": "^3.51.0",
+    "core-js": "^3.52.0",
     "express": "^4.18.2"
   },
   "overrides": {
